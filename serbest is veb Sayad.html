@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Serbest is</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f5f6fa;
+  margin: 0;
+  padding: 40px 20px;
+}
+
+.container {
+  max-width: 730px;
+  margin: 0 auto;
+}
+
+.card {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 20px;
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.score {
+  background-color: #f5f6fa;
+  border-radius: 10px;
+  width: 40px;
+  height: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  color: #5357b6;
+  font-weight: bold;
+  font-size: 15px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.score button {
+  background: none;
+  border: none;
+  color: #c5c6ef;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.score button:hover {
+  color: #5357b6;
+}
+
+.content {
+  flex: 1;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.user img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.name {
+  font-weight: bold;
+  color: #324152;
+  font-size: 15px;
+}
+
+.you {
+  background-color: #5357b6;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.date {
+  color: #67727e;
+  font-size: 15px;
+}
+
+.btns {
+  display: flex;
+  gap: 20px;
+}
+
+.btns button {
+  background: none;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 15px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.reply-btn, .edit-btn {
+  color: #5357b6;
+}
+
+.delete-btn {
+  color: #ed6468;
+}
+
+.btns button:hover {
+  opacity: 0.65;
+}
+
+.text {
+  color: #67727e;
+  line-height: 1.5;
+  margin: 0;
+  font-size: 15px;
+}
+
+.mention {
+  color: #5357b6;
+  font-weight: bold;
+}
+
+.replies {
+  margin-left: 42px;
+  padding-left: 42px;
+  border-left: 2px solid #e9ebf0;
+}
+
+.box {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 20px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.box img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+textarea {
+  flex: 1;
+  height: 96px;
+  border: 1px solid #e9ebf0;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  color: #324152;
+  resize: none;
+  box-sizing: border-box;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: #5357b6;
+}
+
+.btn-blue {
+  background-color: #5357b6;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 14px 30px;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.btn-blue:hover {
+  opacity: 0.8;
+}
+
+.reply-form {
+  display: none;
+  margin-top: 16px;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.reply-form.show {
+  display: flex;
+}
+
+.reply-form img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.edit-box {
+  display: none;
+  margin-top: 12px;
+  text-align: right;
+}
+
+.edit-box.show {
+  display: block;
+}
+
+.edit-box textarea {
+  width: 100%;
+  margin-bottom: 10px;
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="app">
+
+  <div class="comment-block">
+    <div class="card">
+      <div class="score">
+        <button onclick="changeScore(this, 1)">+</button>
+        <span>12</span>
+        <button onclick="changeScore(this, -1)">-</button>
+      </div>
+      <div class="content">
+        <div class="top">
+          <div class="user">
+            <img src="1.jpg" alt="amyrobson">
+            <span class="name">amyrobson</span>
+            <span class="date">1 month ago</span>
+          </div>
+          <div class="btns">
+            <button class="reply-btn" onclick="openReply(this, 'amyrobson')">&#8617; Reply</button>
+          </div>
+        </div>
+        <p class="text">Impressive! Though it seems the drag feature could be improved. But overall it looks incredible. You've nailed the design and the responsiveness at various breakpoints works really well.</p>
+        <div class="reply-form">
+          <img src="4.jpg" alt="juliusomo">
+          <textarea></textarea>
+          <button class="btn-blue" onclick="sendReply(this)">REPLY</button>
+        </div>
+      </div>
+    </div>
+    <div class="replies"></div>
+  </div>
+
+  <div class="comment-block">
+    <div class="card">
+      <div class="score">
+        <button onclick="changeScore(this, 1)">+</button>
+        <span>5</span>
+        <button onclick="changeScore(this, -1)">-</button>
+      </div>
+      <div class="content">
+        <div class="top">
+          <div class="user">
+            <img src="2.jpg" alt="maxblagun">
+            <span class="name">maxblagun</span>
+            <span class="date">2 weeks ago</span>
+          </div>
+          <div class="btns">
+            <button class="reply-btn" onclick="openReply(this, 'maxblagun')">&#8617; Reply</button>
+          </div>
+        </div>
+        <p class="text">Woah, your project looks awesome! How long have you been coding for? I'm still new, but think I want to dive into React as well soon. Perhaps you can give me an insight on where I can learn React? Thanks!</p>
+        <div class="reply-form">
+          <img src="4.jpg" alt="juliusomo">
+          <textarea></textarea>
+          <button class="btn-blue" onclick="sendReply(this)">REPLY</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="replies">
+      <div class="card">
+        <div class="score">
+          <button onclick="changeScore(this, 1)">+</button>
+          <span>4</span>
+          <button onclick="changeScore(this, -1)">-</button>
+        </div>
+        <div class="content">
+          <div class="top">
+            <div class="user">
+              <img src="3.jpg" alt="ramsesmiron">
+              <span class="name">ramsesmiron</span>
+              <span class="date">1 week ago</span>
+            </div>
+            <div class="btns">
+              <button class="reply-btn" onclick="openReply(this, 'ramsesmiron')">&#8617; Reply</button>
+            </div>
+          </div>
+          <p class="text"><span class="mention">@maxblagun</span> If you're still new, I'd recommend focusing on the fundamentals of HTML, CSS, and JS before considering React. It's very tempting to jump ahead but lay a solid foundation first.</p>
+          <div class="reply-form">
+            <img src="4.jpg" alt="juliusomo">
+            <textarea></textarea>
+            <button class="btn-blue" onclick="sendReply(this)">REPLY</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="score">
+          <button onclick="changeScore(this, 1)">+</button>
+          <span>2</span>
+          <button onclick="changeScore(this, -1)">-</button>
+        </div>
+        <div class="content">
+          <div class="top">
+            <div class="user">
+              <img src="4.jpg" alt="juliusomo">
+              <span class="name">juliusomo</span>
+              <span class="you">you</span>
+              <span class="date">2 days ago</span>
+            </div>
+            <div class="btns">
+              <button class="delete-btn" onclick="deleteCard(this)">&#128465; Delete</button>
+              <button class="edit-btn" onclick="openEdit(this)">&#9998; Edit</button>
+            </div>
+          </div>
+          <p class="text"><span class="mention">@ramsesmiron</span> I couldn't agree more with this. Everything moves so fast and it always seems like everyone knows the newest library/framework. But the fundamentals are what stay constant.</p>
+          <div class="edit-box">
+            <textarea></textarea>
+            <button class="btn-blue" onclick="saveEdit(this)">UPDATE</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="new-comments"></div>
+
+  <div class="box">
+    <img src="4.jpg" alt="juliusomo">
+    <textarea id="main-input" placeholder="Add a comment..."></textarea>
+    <button class="btn-blue" onclick="addComment()">SEND</button>
+  </div>
+
+</div>
+
+<script>
+function changeScore(btn, num) {
+  var span = btn.parentElement.querySelector("span");
+  var current = parseInt(span.textContent);
+  span.textContent = current + num;
+}
+
+function openReply(btn, username) {
+  var content = btn.closest(".content");
+  var form = content.querySelector(".reply-form");
+  var textarea = form.querySelector("textarea");
+  form.classList.toggle("show");
+  if (form.classList.contains("show")) {
+    textarea.value = "@" + username + ", ";
+    textarea.focus();
+  }
+}
+
+function sendReply(btn) {
+  var form = btn.parentElement;
+  var textarea = form.querySelector("textarea");
+  var text = textarea.value.trim();
+  if (text === "") return;
+
+  var block = btn.closest(".comment-block");
+  var replies = block.querySelector(".replies");
+
+  var replyCard = document.createElement("div");
+  replyCard.className = "card";
+  replyCard.innerHTML =
+    '<div class="score">' +
+      '<button onclick="changeScore(this, 1)">+</button>' +
+      '<span>1</span>' +
+      '<button onclick="changeScore(this, -1)">-</button>' +
+    '</div>' +
+    '<div class="content">' +
+      '<div class="top">' +
+        '<div class="user">' +
+          '<img src="4.jpg" alt="juliusomo">' +
+          '<span class="name">juliusomo</span>' +
+          '<span class="you">you</span>' +
+          '<span class="date">just now</span>' +
+        '</div>' +
+        '<div class="btns">' +
+          '<button class="delete-btn" onclick="deleteCard(this)">&#128465; Delete</button>' +
+          '<button class="edit-btn" onclick="openEdit(this)">&#9998; Edit</button>' +
+        '</div>' +
+      '</div>' +
+      '<p class="text">' + text + '</p>' +
+      '<div class="edit-box">' +
+        '<textarea></textarea>' +
+        '<button class="btn-blue" onclick="saveEdit(this)">UPDATE</button>' +
+      '</div>' +
+    '</div>';
+
+  replies.appendChild(replyCard);
+  textarea.value = "";
+  form.classList.remove("show");
+}
+
+function deleteCard(btn) {
+  var card = btn.closest(".card");
+  card.remove();
+}
+
+function openEdit(btn) {
+  var content = btn.closest(".content");
+  var p = content.querySelector(".text");
+  var editBox = content.querySelector(".edit-box");
+  var textarea = editBox.querySelector("textarea");
+  textarea.value = p.textContent;
+  editBox.classList.toggle("show");
+}
+
+function saveEdit(btn) {
+  var editBox = btn.parentElement;
+  var content = editBox.parentElement;
+  var p = content.querySelector(".text");
+  var textarea = editBox.querySelector("textarea");
+  if (textarea.value.trim() !== "") {
+    p.textContent = textarea.value.trim();
+  }
+  editBox.classList.remove("show");
+}
+
+function addComment() {
+  var textarea = document.getElementById("main-input");
+  var text = textarea.value.trim();
+  if (text === "") return;
+
+  var list = document.getElementById("new-comments");
+  var card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML =
+    '<div class="score">' +
+      '<button onclick="changeScore(this, 1)">+</button>' +
+      '<span>1</span>' +
+      '<button onclick="changeScore(this, -1)">-</button>' +
+    '</div>' +
+    '<div class="content">' +
+      '<div class="top">' +
+        '<div class="user">' +
+          '<img src="4.jpg" alt="juliusomo">' +
+          '<span class="name">juliusomo</span>' +
+          '<span class="you">you</span>' +
+          '<span class="date">just now</span>' +
+        '</div>' +
+        '<div class="btns">' +
+          '<button class="delete-btn" onclick="deleteCard(this)">&#128465; Delete</button>' +
+          '<button class="edit-btn" onclick="openEdit(this)">&#9998; Edit</button>' +
+        '</div>' +
+      '</div>' +
+      '<p class="text">' + text + '</p>' +
+      '<div class="edit-box">' +
+        '<textarea></textarea>' +
+        '<button class="btn-blue" onclick="saveEdit(this)">UPDATE</button>' +
+      '</div>' +
+    '</div>';
+
+  list.appendChild(card);
+  textarea.value = "";
+}
+</script>
+
+</body>
+</html>
